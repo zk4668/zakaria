@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDMSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="/ui/logo.png" alt=""><div><b>UDMSS</b><small>Unified Digital Medical Services System</small></div></div>
+  <nav id="nav"></nav>
+  <nav class="logout"><button id="pwd"><i class="fa-solid fa-key"></i>Change password</button><button id="logout"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></nav>
+</aside>
+<main>
+  <header><h1 id="title"></h1><div class="who"><b id="who" dir="auto"></b><br><small id="role"></small></div></header>
+  <div id="view"></div>
+</main>
+<div id="toast" role="status"></div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

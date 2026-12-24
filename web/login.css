@@ -1,0 +1,2636 @@
+*{
+margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #04131B;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.login-page {
+    width: 92%;
+    max-width: 1400px;
+    min-height: 850px;
+    display: flex;
+    border: 2px solid #39EAF7;
+    box-shadow: 0 0 25px rgba(57, 234, 247, 0.45);
+    overflow: hidden;
+    position: relative;
+}
+.login-left {
+    width: 70%;
+    min-height: 850px;
+    background: #04131B;
+    padding: 110px 90px;
+    position: relative;
+    z-index: 2;
+    clip-path: polygon(
+        0 0,
+        72% 0,
+        100% 100%,
+        0 100%
+    );
+}
+.login-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        #07515A,
+        #0A9EAC,
+        #10C9D4
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 1;
+}
+.login-right img{
+    width: 420px;
+    max-width: 80%;
+    height: auto;
+    transform: translateX(100px);
+}
+.login-left h1 {
+    color: #FFFFFF;
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 70px;
+}
+.input-group {
+    margin-bottom: 45px;
+}
+.input-group label {
+    display: block;
+    color: #F5F5F5;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.input-group input {
+    width: 100%;
+    max-width: 520px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #D9D9D9;
+    color: #FFFFFF;
+    font-size: 20px;
+    padding: 10px 5px;
+    outline: none;
+    transition: 0.3s;
+}
+.input-group input:focus {
+    border-bottom-color: #39EAF7;
+    box-shadow: 0 4px 8px -6px #39EAF7;
+}
+.input-group:focus-within label {
+    color: #39EAF7;
+}
+#loginBtn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 10px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(57, 234, 247, 0.35);
+    transition: 0.3s;
+}
+#loginBtn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57, 234, 247, 0.7);
+}
+.signup-text {
+    margin-top: 30px;
+    color: #FFFFFF;
+    font-size: 17px;
+}
+.signup-text a {
+    color: #39EAF7;
+    text-decoration: none;
+    font-weight: bold;
+}
+.signup-text a:hover {
+    text-decoration: underline;
+}
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+}
+.input-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+.input-icon {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    width: 24px;
+    height: 24px;
+    fill: #F5F5F5;
+    transition: 0.3s;
+}
+.input-wrapper:focus-within .input-icon {
+    fill: #39EAF7;
+    filter: drop-shadow(
+        0 0 5px rgba(57, 234, 247, 0.8)
+    );
+}
+.user-icon {
+    fill: none;
+    stroke: #F5F5F5;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+.input-wrapper:focus-within .user-icon {
+    stroke: #39EAF7;
+}
+.password-wrapper {
+    position: relative;
+}
+.password-wrapper input {
+    padding-right: 80px;
+}
+.eye-icon {
+    position: absolute;
+    right: 42px;
+    bottom: 12px;
+    width: 24px;
+    height: 24px;
+    fill: #F5F5F5;
+    cursor: pointer;
+    transition: 0.3s;
+    fill: none;
+    stroke: #F5F5F5;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.eye-icon path {
+    stroke: #F5F5F5;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.password-wrapper:focus-within .eye-icon path {
+    stroke: #39EAF7;
+}
+.password-wrapper:focus-within .eye-icon {
+    fill: #39EAF7;
+    filter: drop-shadow(
+        0 0 5px rgba(57, 234, 247, 0.8)
+    );
+}
+#loginMessage {
+    margin-top: 18px;
+    min-height: 22px;
+    font-size: 15px;
+    font-weight: 500;
+}
+.login-right img,
+.login-left h1,
+.login-left .input-group,
+#loginBtn,
+.signup-text {
+    opacity: 0;
+    transform: translateY(20px);
+}
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes logoFadeUp {
+    from {
+        opacity: 0;
+        transform: translate(100px, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(100px, 0);
+    }
+}
+.login-right img {
+    animation: logoFadeUp 0.7s ease forwards;
+    animation-delay: 0.4s;
+}
+.login-left h1 {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.9s;
+}
+.login-left .input-group:nth-of-type(1) {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.4s;
+}
+.login-left .input-group:nth-of-type(2) {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.9s;
+}
+#loginBtn {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.4s;
+}
+.signup-text {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.9s;
+}
+/* ========================================================================================================
+   CREATE ACCOUNT PAGE
+======================================================================================================== */
+.signup-page .login-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.account-type-section {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 520px;
+}
+.account-question {
+    color: #F5F5F5;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+.account-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.account-type-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 18px 25px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(57, 234, 247, 0.2);
+}
+.account-type-btn:hover {
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    box-shadow:
+        0 0 22px rgba(57, 234, 247, 0.7);
+
+    transform: translateY(-2px);
+}
+.signup-form{
+    margin: 45px;
+}
+.signup-page .signup-form .input-group {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+.verify-text {
+    color: #F5F5F5;
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+.otp-container {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+.otp-input {
+    width: 58px;
+    height: 65px;
+    background: transparent;
+    border: 2px solid #39EAF7;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 10px rgba(57, 234, 247, 0.25);
+    transition: 0.3s;
+}
+.otp-input:focus {
+    border-color: #66F2FF;
+    box-shadow:
+        0 0 18px rgba(57, 234, 247, 0.8);
+    transform: translateY(-3px);
+}
+.verify-page .next-btn {
+    width: 100%;
+    max-width: 420px;
+    height: 55px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(57, 234, 247, 0.4);
+}
+#otpMessage {
+    margin-top: 18px;
+    min-height: 22px;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0;
+    transition: 0.3s;
+}
+.otp-error {
+    border-color: #ff5c5c !important;
+    box-shadow:
+        0 0 15px rgba(255, 92, 92, 0.75) !important;
+    animation: otpShake 0.35s ease;
+}
+@keyframes otpShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+.verify-text,
+.otp-container,
+.verify-page .next-btn,
+#otpMessage {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.verify-text {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.9s;
+}
+.otp-container {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.4s;
+}
+.verify-page .next-btn {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.9s;
+}
+#otpMessage {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.3s;
+}
+.credentials-page .credentials-form .input-group {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+/* =========================
+   CREDENTIALS PAGE
+========================= */
+.credentials-page .credentials-form {
+    width: 100%;
+    max-width: 520px;
+}
+/* Create Account Button */
+.create-account-btn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 15px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.4);
+    transition: 0.3s;
+}
+.create-account-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57, 234, 247, 0.8);
+}
+/* Password Error */
+.password-error {
+    border-bottom-color: #ff5c5c !important;
+    box-shadow:
+        0 5px 8px -6px rgba(255, 92, 92, 0.9) !important;
+    animation: passwordShake 0.35s ease;
+}
+@keyframes passwordShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+/* Credentials animation */
+.credentials-page .credentials-form .input-group,
+.credentials-page .create-account-btn,
+#credentialsMessage {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.credentials-page .credentials-form .input-group:nth-of-type(1) {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.9s;
+}
+.credentials-page .credentials-form .input-group:nth-of-type(2) {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.4s;
+}
+.credentials-page .credentials-form .input-group:nth-of-type(3) {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.9s;
+}
+.credentials-page .create-account-btn {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.4s;
+}
+#credentialsMessage {
+    min-height: 22px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.8s;
+}
+/* Success Modal */
+.success-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 10, 18, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.success-modal.show {
+    display: flex;
+}
+.success-box {
+    width: 90%;
+    max-width: 430px;
+    padding: 40px;
+    background: #071821;
+    border: 2px solid #39EAF7;
+    border-radius: 20px;
+    text-align: center;
+    color: #FFFFFF;
+    box-shadow:
+        0 0 35px rgba(57, 234, 247, 0.65);
+    animation: modalOpen 0.4s ease;
+}
+.success-box h2 {
+    margin-bottom: 15px;
+    color: #39EAF7;
+    font-size: 28px;
+}
+.success-box p {
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+#successOkBtn {
+    width: 150px;
+    height: 48px;
+    border: 2px solid #39EAF7;
+    border-radius: 25px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* ===== FIX CREDENTIALS PAGE ===== */
+.credentials-page .credentials-form {
+    width: 100%;
+    max-width: 520px;
+}
+/* إعادة إظهار الحقول */
+.credentials-page .credentials-form .input-group {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Username */
+.credentials-page .credentials-form .input-group:nth-of-type(1) {
+    animation: fadeUp 0.7s ease both;
+    animation-delay: 0.9s;
+}
+/* New Password */
+.credentials-page .credentials-form .input-group:nth-of-type(2) {
+    animation: fadeUp 0.7s ease both;
+    animation-delay: 1.4s;
+}
+/* Confirm Password */
+.credentials-page .credentials-form .input-group:nth-of-type(3) {
+    animation: fadeUp 0.7s ease both;
+    animation-delay: 1.9s;
+}
+/* Create Account Button */
+#createAccountBtn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 15px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(57, 234, 247, 0.4);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 2.4s;
+}
+/* ===== FINAL CREDENTIALS ANIMATION ===== */
+@keyframes credentialsFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Title */
+.credentials-page .login-left h1 {
+    opacity: 0;
+    animation:
+        credentialsFadeUp 0.7s ease forwards;
+    animation-delay: 0.7s;
+}
+/* Form */
+.credentials-page .credentials-form {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+}
+/* All fields */
+.credentials-page .credentials-form .input-group {
+    opacity: 0;
+}
+/* Username */
+.credentials-page .credentials-form
+.input-group:nth-of-type(1) {
+    animation:
+        credentialsFadeUp 0.7s ease forwards;
+    animation-delay: 1.2s;
+}
+/* New Password */
+.credentials-page .credentials-form
+.input-group:nth-of-type(2) {
+    animation:
+        credentialsFadeUp 0.7s ease forwards;
+    animation-delay: 1.7s;
+}
+/* Confirm Password */
+.credentials-page .credentials-form
+.input-group:nth-of-type(3) {
+    animation:
+        credentialsFadeUp 0.7s ease forwards;
+    animation-delay: 2.2s;
+}
+/* Create Account Button */
+.credentials-page #createAccountBtn {
+    opacity: 0;
+    animation:
+        credentialsFadeUp 0.7s ease forwards;
+    animation-delay: 2.7s;
+}
+.signup-page .signup-form.hidden-form {
+    display: none;
+}
+/* =========================================
+   SIGNUP PAGE - FINAL VISUALS
+========================================= */
+/* Account type question */
+.signup-page .account-question {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: signupFadeUp 0.7s ease forwards;
+    animation-delay: 0.8s;
+}
+/* Patient / Healthcare buttons container */
+.signup-page .account-options {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: signupFadeUp 0.7s ease forwards;
+    animation-delay: 1.2s;
+}
+/* Patient / Healthcare buttons */
+.signup-page .account-type-btn {
+    min-height: 58px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow:
+        0 0 10px rgba(57, 234, 247, 0.25);
+}
+.signup-page .account-type-btn:hover {
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    box-shadow:
+        0 0 22px rgba(57, 234, 247, 0.7);
+    transform: translateY(-2px);
+}
+/* Selected button */
+.signup-page .account-type-btn.active {
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    box-shadow:
+        0 0 22px rgba(57, 234, 247, 0.7);
+}
+/* Hidden forms */
+.signup-page .signup-form.hidden-form {
+    display: none;
+}
+/* Visible signup form */
+.signup-page .signup-form:not(.hidden-form) {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin-top: 45px;
+}
+/* Fields animation */
+.signup-page
+.signup-form:not(.hidden-form)
+.input-group {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: signupFadeUp 0.6s ease forwards;
+}
+/* First field */
+.signup-page
+.signup-form:not(.hidden-form)
+.input-group:nth-of-type(1) {
+    animation-delay: 0.15s;
+}
+/* Second field */
+.signup-page
+.signup-form:not(.hidden-form)
+.input-group:nth-of-type(2) {
+    animation-delay: 0.35s;
+}
+/* Third field */
+.signup-page
+.signup-form:not(.hidden-form)
+.input-group:nth-of-type(3) {
+    animation-delay: 0.55s;
+}
+/* Fourth field */
+.signup-page
+.signup-form:not(.hidden-form)
+.input-group:nth-of-type(4) {
+    animation-delay: 0.75s;
+}
+/* Patient Next button */
+.signup-page #patientNextBtn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 12px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: signupFadeUp 0.6s ease forwards;
+    animation-delay: 0.95s;
+    transition: 0.3s;
+}
+.signup-page #patientNextBtn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57, 234, 247, 0.75);
+}
+/* Employee buttons */
+.employee-actions {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: signupFadeUp 0.6s ease forwards;
+    animation-delay: 0.45s;
+}
+.request-staff-btn,
+#employeeNextBtn {
+    flex: 1;
+    min-height: 55px;
+    border: 2px solid #39EAF7;
+    border-radius: 28px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* Request Staff ID */
+.request-staff-btn {
+    background: transparent;
+    color: #39EAF7;
+}
+.request-staff-btn:hover {
+    background: rgba(57, 234, 247, 0.12);
+    box-shadow:
+        0 0 18px rgba(57, 234, 247, 0.5);
+}
+/* Employee Next */
+#employeeNextBtn {
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.4);
+}
+#employeeNextBtn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 24px rgba(57, 234, 247, 0.75);
+}
+/* Signup animation */
+@keyframes signupFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Hide employee buttons when employee form is hidden */
+.signup-page #employeeForm.hidden-form {
+    display: none !important;
+}
+.signup-page #employeeForm.hidden-form .employee-actions {
+    display: none !important;
+}
+.signup-page #employeeForm:not(.hidden-form) .employee-actions {
+    display: flex;
+}
+/* =========================================
+   STAFF VERIFICATION PAGE
+========================================= */
+/* Left side scrolling for smaller screens */
+.staff-verification-page .login-left {
+    overflow-y: auto;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+/* Main form */
+.staff-verification-page .staff-verification-form {
+    width: 100%;
+    max-width: 520px;
+}
+/* Description */
+.staff-description {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 5px;
+    margin-bottom: 35px;
+    color: #F5F5F5;
+    font-size: 17px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(20px);
+    animation:
+        staffFadeUp 0.7s ease forwards;
+    animation-delay: 1.0s;
+}
+/* Make fields visible despite older page rules */
+.staff-verification-page
+.staff-verification-form
+.input-group {
+    display: block;
+    opacity: 0;
+    transform: translateY(20px);
+    margin-bottom: 30px;
+    animation:
+        staffFadeUp 0.6s ease forwards;
+}
+/* Field labels */
+.staff-verification-page
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #F5F5F5;
+    font-size: 20px;
+    font-weight: 500;
+}
+/* Text inputs */
+.staff-verification-page
+.input-group input {
+    width: 100%;
+    padding: 10px 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #D9D9D9;
+    color: #FFFFFF;
+    font-size: 18px;
+    outline: none;
+    transition: 0.3s;
+}
+/* Input active */
+.staff-verification-page
+.input-group input:focus {
+    border-bottom-color: #39EAF7;
+    box-shadow:
+        0 5px 8px -7px #39EAF7;
+}
+/* Label active */
+.staff-verification-page
+.input-group:focus-within label {
+    color: #39EAF7;
+}
+/* Date input */
+.staff-verification-page
+input[type="date"] {
+    color-scheme: dark;
+}
+/* Job Type Select */
+.staff-verification-page
+.input-group select {
+    width: 100%;
+    padding: 12px 10px;
+    background: #071821;
+    border: 2px solid #39EAF7;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-size: 17px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.staff-verification-page
+.input-group select:focus {
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.55);
+}
+.staff-verification-page
+.input-group select option {
+    background: #071821;
+    color: #FFFFFF;
+}
+/* =========================
+   FIELD ANIMATION ORDER
+========================= */
+/* Full Name */
+.staff-verification-page
+.input-group:nth-of-type(1) {
+    animation-delay: 1.3s;
+}
+/* National Number */
+.staff-verification-page
+.input-group:nth-of-type(2) {
+    animation-delay: 1.6s;
+}
+/* Date of Birth */
+.staff-verification-page
+.input-group:nth-of-type(3) {
+    animation-delay: 1.9s;
+}
+/* Workplace */
+.staff-verification-page
+.input-group:nth-of-type(4) {
+    animation-delay: 2.2s;
+}
+/* Job Type */
+.staff-verification-page
+.input-group:nth-of-type(5) {
+    animation-delay: 2.5s;
+}
+/* Email */
+.staff-verification-page
+.input-group:nth-of-type(6) {
+    animation-delay: 2.8s;
+}
+/* Phone Number */
+.staff-verification-page
+.input-group:nth-of-type(7) {
+    animation-delay: 3.1s;
+}
+/* =========================
+   NEXT BUTTON
+========================= */
+.staff-next-btn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 10px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.4);
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    animation:
+        staffFadeUp 0.6s ease forwards;
+    animation-delay: 3.4s;
+}
+.staff-next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57, 234, 247, 0.8);
+}
+/* =========================
+   MESSAGE
+========================= */
+#staffVerificationMessage {
+    min-height: 22px;
+    margin-top: 16px;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+}
+/* =========================
+   ERROR EFFECT
+========================= */
+.staff-field-error {
+    border-bottom-color:
+        #ff5c5c !important;
+    box-shadow:
+        0 5px 9px -7px
+        rgba(255, 92, 92, 0.95) !important;
+    animation:
+        staffShake 0.35s ease !important;
+}
+/* =========================
+   PAGE ANIMATION
+========================= */
+@keyframes staffFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Error shake */
+@keyframes staffShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+/* =====================================================
+   STAFF VERIFICATION - FINAL PROFESSIONAL DESIGN
+===================================================== */
+/* الصفحة كاملة */
+.staff-verification-page {
+    height: 90vh;
+    min-height: 720px;
+    overflow: hidden;
+}
+/* الجهة اليسار */
+.staff-verification-page .login-left {
+    height: 100%;
+    padding: 55px 70px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+/* Scrollbar */
+.staff-verification-page .login-left::-webkit-scrollbar {
+    width: 7px;
+}
+.staff-verification-page .login-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+.staff-verification-page .login-left::-webkit-scrollbar-thumb {
+    background: #10C9D4;
+    border-radius: 20px;
+}
+/* العنوان */
+.staff-verification-page .login-left h1 {
+    margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 44px;
+    font-weight: 800;
+}
+/* الوصف */
+.staff-verification-page .staff-description {
+    display: block !important;
+    width: 100%;
+    max-width: 570px;
+    margin: 0 0 30px 0;
+    color: #A9CBD1 !important;
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 0;
+    animation:
+        staffFinalFade 0.6s ease forwards;
+    animation-delay: 0.9s;
+}
+/* الفورم */
+.staff-verification-page .staff-verification-form {
+    display: block !important;
+    width: 100%;
+    max-width: 570px;
+    padding-bottom: 40px;
+}
+/* جميع الحقول */
+.staff-verification-page
+.staff-verification-form
+.input-group {
+    display: block !important;
+    width: 100%;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation:
+        staffFinalFade 0.55s ease forwards;
+}
+/* Label */
+.staff-verification-page .input-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #F5F5F5;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+/* Inputs */
+.staff-verification-page .input-group input {
+    display: block !important;
+    width: 100%;
+    height: 43px;
+    padding: 7px 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.65);
+    color: #FFFFFF;
+    font-size: 17px;
+    outline: none;
+    transition: 0.25s;
+}
+/* عند الضغط على الحقل */
+.staff-verification-page .input-group input:focus {
+    border-bottom-color: #39EAF7;
+    box-shadow:
+        0 5px 9px -8px #39EAF7;
+}
+/* Label يصير Cyan */
+.staff-verification-page
+.input-group:focus-within label {
+    color: #39EAF7;
+}
+/* Date */
+.staff-verification-page input[type="date"] {
+    color-scheme: dark;
+}
+/* Job Type */
+.staff-verification-page #staffJobType {
+    display: block !important;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: #071821;
+    border: 2px solid rgba(57,234,247,0.65);
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* Job Type active */
+.staff-verification-page #staffJobType:focus {
+    border-color: #39EAF7;
+    box-shadow:
+        0 0 14px rgba(57,234,247,0.45);
+}
+.staff-verification-page #staffJobType option {
+    background: #071821;
+    color: #FFFFFF;
+}
+/* ترتيب ظهور الحقول */
+.staff-verification-page
+.input-group:nth-of-type(1) {
+    animation-delay: 1.15s;
+}
+.staff-verification-page
+.input-group:nth-of-type(2) {
+    animation-delay: 1.35s;
+}
+.staff-verification-page
+.input-group:nth-of-type(3) {
+    animation-delay: 1.55s;
+}
+.staff-verification-page
+.input-group:nth-of-type(4) {
+    animation-delay: 1.75s;
+}
+.staff-verification-page
+.input-group:nth-of-type(5) {
+    animation-delay: 1.95s;
+}
+.staff-verification-page
+.input-group:nth-of-type(6) {
+    animation-delay: 2.15s;
+}
+.staff-verification-page
+.input-group:nth-of-type(7) {
+    animation-delay: 2.35s;
+}
+/* زر Next */
+.staff-verification-page #staffVerificationNextBtn {
+    display: block !important;
+    width: 100%;
+    height: 56px;
+    margin-top: 12px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 0 16px rgba(57,234,247,0.4);
+    opacity: 0;
+    transform: translateY(18px);
+    animation:
+        staffFinalFade 0.6s ease forwards;
+    animation-delay: 2.6s;
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+.staff-verification-page
+#staffVerificationNextBtn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 26px rgba(57,234,247,0.75);
+}
+/* رسالة الخطأ */
+.staff-verification-page
+#staffVerificationMessage {
+    display: block;
+    min-height: 24px;
+    margin-top: 15px;
+    color: #FF6868 !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+}
+/* الحقل الخطأ */
+.staff-verification-page
+.staff-field-error {
+    border-bottom-color:
+        #FF5C5C !important;
+    box-shadow:
+        0 5px 10px -7px
+        rgba(255,92,92,0.95) !important;
+    animation:
+        staffErrorShake 0.35s ease !important;
+}
+/* Animation الظهور */
+@keyframes staffFinalFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Animation الخطأ */
+@keyframes staffErrorShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+/* =========================================
+   REUSABLE SCROLLABLE PAGE
+========================================= */
+.scrollable-page {
+    height: 90vh;
+    min-height: 720px;
+    overflow: hidden;
+}
+.scrollable-page .login-left {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+}
+.scrollable-page .login-right {
+    height: 100%;
+}
+/* Scrollbar */
+.scrollable-page .login-left::-webkit-scrollbar {
+    width: 7px;
+}
+.scrollable-page .login-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scrollable-page .login-left::-webkit-scrollbar-thumb {
+    background: #10C9D4;
+    border-radius: 20px;
+}
+.scrollable-page .login-left::-webkit-scrollbar-thumb:hover {
+    background: #39EAF7;
+}
+/* =================================================
+   STAFF CREDENTIALS PAGE
+================================================= */
+.staff-credentials-page
+.staff-credentials-form {
+    width: 100%;
+    max-width: 520px;
+}
+/* All form elements animation */
+.staff-credentials-page
+.staff-credentials-form
+.input-group {
+    opacity: 0;
+    transform: translateY(20px);
+    animation:
+        staffCredentialsFade 0.65s ease forwards;
+}
+/* First Name */
+.staff-credentials-page
+.input-group:nth-of-type(1) {
+    animation-delay: 1.0s;
+}
+/* Last Name */
+.staff-credentials-page
+.input-group:nth-of-type(2) {
+    animation-delay: 1.35s;
+}
+/* New Password */
+.staff-credentials-page
+.input-group:nth-of-type(3) {
+    animation-delay: 1.7s;
+}
+/* Confirm Password */
+.staff-credentials-page
+.input-group:nth-of-type(4) {
+    animation-delay: 2.05s;
+}
+/* Staff ID */
+.staff-credentials-page
+.input-group:nth-of-type(5) {
+    animation-delay: 2.4s;
+}
+/* Readonly Staff ID */
+#generatedStaffId {
+    color: #66F2FF;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: default;
+}
+/* Staff ID note */
+.staff-id-note {
+    display: block;
+    margin-top: 8px;
+    color: #8CBFC5;
+    font-size: 13px;
+}
+/* Save button */
+.staff-save-btn {
+    width: 100%;
+    max-width: 520px;
+    height: 58px;
+    margin-top: 15px;
+    border: 2px solid #39EAF7;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(57,234,247,0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    animation:
+        staffCredentialsFade 0.65s ease forwards;
+    animation-delay: 2.75s;
+    transition: 0.3s;
+}
+.staff-save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57,234,247,0.8);
+}
+/* Error message */
+#staffCredentialsMessage {
+    margin-top: 15px;
+    min-height: 22px;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+}
+/* Password error */
+.staff-password-error {
+    border-bottom-color:
+        #ff5c5c !important;
+    box-shadow:
+        0 5px 9px -7px
+        rgba(255,92,92,0.95) !important;
+    animation:
+        staffCredentialsShake 0.35s ease !important;
+}
+/* Animation */
+@keyframes staffCredentialsFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Error shake */
+@keyframes staffCredentialsShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+#staffSuccessOkBtn {
+    width: 160px;
+    height: 50px;
+    border: 2px solid #39EAF7;
+    border-radius: 25px;
+    background: linear-gradient(
+        90deg,
+        #087A86,
+        #10C9D4
+    );
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(57, 234, 247, 0.45);
+    transition: 0.3s;
+}
+#staffSuccessOkBtn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(57, 234, 247, 0.8);
+}
+/* =================================================
+   UDMSS BOOK PAGE TRANSITION
+================================================= */
+
+
+/* Perspective for 3D page movement */
+
+body {
+    perspective: 1800px;
+    overflow-x: hidden;
+}
+
+
+/* Initial state when a page opens */
+
+.login-page {
+    transform-origin: left center;
+
+    opacity: 0;
+
+    transform:
+        rotateY(-8deg)
+        translateX(-25px);
+
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease;
+
+    backface-visibility: hidden;
+}
+
+
+/* Page enters */
+
+.login-page.page-enter-active {
+
+    opacity: 1;
+
+    transform:
+        rotateY(0deg)
+        translateX(0);
+}
+
+
+/* Page leaves like turning a book page */
+
+.login-page.page-leaving {
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform-origin: right center;
+
+    transform:
+        rotateY(12deg)
+        translateX(35px);
+
+    box-shadow:
+        -25px 0 45px
+        rgba(0, 0, 0, 0.35);
+}
+/* Hide browser default password eye */
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-contacts-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+}
+/* =========================================
+   FIX SCROLLABLE PAGES
+========================================= */
+.scrollable-page {
+    height: 90vh;
+    min-height: 0;
+    overflow: hidden;
+}
+.scrollable-page .login-left {
+    height: 100%;
+    min-height: 0 !important;
+    max-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+}
+.scrollable-page .login-right {
+    height: 100%;
+    min-height: 0;
+}
+/* =========================================
+   SIGNUP VALIDATION ERRORS
+========================================= */
+.signup-error-message {
+    min-height: 22px;
+    margin-top: 16px;
+    color: #ff5c5c;
+    font-size: 15px;
+    font-weight: 600;
+}
+/* Missing field */
+.signup-field-error {
+    border-bottom-color: #ff5c5c !important;
+    box-shadow:
+        0 5px 10px -7px
+        rgba(255, 92, 92, 0.95) !important;
+    animation:
+        signupErrorShake 0.35s ease !important;
+}
+/* Shake */
+@keyframes signupErrorShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+.staff-credentials-page .staff-field-error {
+    border-bottom-color: #ff5c5c !important;
+    box-shadow:
+        0 5px 10px -7px
+        rgba(255, 92, 92, 0.95) !important;
+    animation:
+        staffCredentialsFieldShake 0.35s ease !important;
+}
+@keyframes staffCredentialsFieldShake {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+/* =========================================
+   LOGIN RECOVERY LINKS
+========================================= */
+
+.recovery-links {
+    width: 100%;
+    margin-top: 18px;
+
+    display: flex;
+    justify-content: left;
+    align-items: center;
+
+    gap: 120px;
+}
+
+.recovery-link {
+    position: relative;
+
+    color: #39EAF7;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* LEFT LINK */
+
+.recovery-left {
+    text-align: left;
+
+    animation:
+        recoverySlideLeft
+        0.7s ease forwards;
+
+    animation-delay: 0.45s;
+}
+
+
+/* RIGHT LINK */
+
+.recovery-right {
+    text-align: right;
+
+    animation:
+        recoverySlideRight
+        0.7s ease forwards;
+
+    animation-delay: 0.55s;
+}
+
+
+/* HOVER */
+
+.recovery-link:hover {
+    color: #ffffff;
+
+    text-shadow:
+        0 0 6px #39EAF7,
+        0 0 14px rgba(57, 234, 247, 0.75);
+
+    transform: translateY(-2px);
+}
+
+
+/* SMALL ANIMATED UNDERLINE */
+
+.recovery-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #10C9D4,
+        #39EAF7
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+.recovery-right::after {
+    left: auto;
+    right: 0;
+}
+
+.recovery-link:hover::after {
+    width: 100%;
+}
+
+
+/* ENTRY ANIMATIONS */
+
+@keyframes recoverySlideLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(-22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@keyframes recoverySlideRight {
+
+    from {
+        opacity: 0;
+        transform: translateX(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .recovery-links {
+        gap: 10px;
+    }
+
+    .recovery-link {
+        font-size: 12px;
+    }
+}
+/* =========================================
+   UDMSS PASSWORD RECOVERY
+========================================= */
+
+.recovery-page {
+    overflow: hidden;
+}
+
+
+.recovery-form {
+    width: min(520px, 90%);
+    margin: auto;
+
+    animation:
+        recoveryFormEnter
+        0.75s ease forwards;
+}
+
+
+.recovery-title {
+    margin-bottom: 8px;
+
+    font-size: 42px;
+
+    color: #ffffff;
+
+    opacity: 0;
+
+    animation:
+        recoveryTitleEnter
+        0.65s ease forwards;
+
+    animation-delay: 0.1s;
+}
+
+
+.recovery-subtitle {
+    margin-bottom: 28px;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    opacity: 0;
+
+    animation:
+        recoveryFadeUp
+        0.6s ease forwards;
+
+    animation-delay: 0.2s;
+}
+
+
+/* ACCOUNT TYPE */
+
+.recovery-type-selector {
+    display: flex;
+
+    gap: 14px;
+
+    margin-bottom: 28px;
+
+    opacity: 0;
+
+    animation:
+        recoveryFadeUp
+        0.65s ease forwards;
+
+    animation-delay: 0.3s;
+}
+
+
+.recovery-type-btn {
+    flex: 1;
+
+    padding: 13px 16px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(
+            57,
+            234,
+            247,
+            0.45
+        );
+
+    background:
+        rgba(
+            7,
+            81,
+            90,
+            0.28
+        );
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        0.28s ease;
+}
+
+
+.recovery-type-btn:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        #39EAF7;
+
+    box-shadow:
+        0 0 16px
+        rgba(
+            57,
+            234,
+            247,
+            0.28
+        );
+}
+
+
+.recovery-type-active {
+    background:
+        linear-gradient(
+            135deg,
+            #087A86,
+            #10C9D4
+        );
+
+    border-color:
+        #39EAF7;
+
+    box-shadow:
+        0 0 18px
+        rgba(
+            57,
+            234,
+            247,
+            0.34
+        );
+}
+
+
+/* SECTION */
+
+.recovery-section {
+    animation:
+        recoverySectionEnter
+        0.45s ease forwards;
+}
+
+
+.recovery-hidden {
+    display: none !important;
+}
+
+
+/* BUTTON */
+
+.recovery-next-btn {
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #087A86,
+            #10C9D4,
+            #39EAF7
+        );
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px
+        rgba(
+            57,
+            234,
+            247,
+            0.25
+        );
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.recovery-next-btn:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 0 28px
+        rgba(
+            57,
+            234,
+            247,
+            0.48
+        );
+}
+
+
+.recovery-next-btn:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* MESSAGE */
+
+.recovery-message {
+    min-height: 22px;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* BACK */
+
+.recovery-back-link {
+    display: block;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #39EAF7;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        0.25s ease;
+}
+
+
+.recovery-back-link:hover {
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #39EAF7;
+}
+
+
+/* ERROR FIELD */
+
+.recovery-field-error {
+    border-color:
+        #ff5c5c !important;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(
+            255,
+            92,
+            92,
+            0.17
+        ) !important;
+
+    animation:
+        recoveryShake
+        0.38s ease;
+}
+
+
+/* OTP */
+
+.recovery-otp-container {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin:
+        34px 0;
+}
+
+
+.recovery-otp-input {
+    width: 52px;
+    height: 60px;
+
+    text-align: center;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background:
+        rgba(
+            4,
+            19,
+            27,
+            0.55
+        );
+
+    border:
+        1px solid
+        rgba(
+            57,
+            234,
+            247,
+            0.5
+        );
+
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+        0.25s ease;
+}
+
+
+.recovery-otp-input:focus {
+    border-color:
+        #39EAF7;
+
+    box-shadow:
+        0 0 14px
+        rgba(
+            57,
+            234,
+            247,
+            0.42
+        );
+
+    transform:
+        translateY(-2px);
+}
+
+
+.recovery-otp-error {
+    border-color:
+        #ff5c5c !important;
+
+    animation:
+        recoveryShake
+        0.38s ease;
+}
+
+
+/* PASSWORD EYE */
+
+.recovery-password-eye {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes recoveryFormEnter {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes recoveryTitleEnter {
+
+    from {
+        opacity: 0;
+        transform:
+            translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateX(0);
+    }
+}
+
+
+@keyframes recoveryFadeUp {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes recoverySectionEnter {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes recoveryShake {
+
+    0% {
+        transform:
+            translateX(0);
+    }
+
+    20% {
+        transform:
+            translateX(-6px);
+    }
+
+    40% {
+        transform:
+            translateX(6px);
+    }
+
+    60% {
+        transform:
+            translateX(-4px);
+    }
+
+    80% {
+        transform:
+            translateX(4px);
+    }
+
+    100% {
+        transform:
+            translateX(0);
+    }
+}
+
+
+@media (
+    max-width: 600px
+) {
+
+    .recovery-title {
+        font-size: 34px;
+    }
+
+
+    .recovery-type-selector {
+        flex-direction: column;
+    }
+
+
+    .recovery-otp-container {
+        gap: 7px;
+    }
+
+
+    .recovery-otp-input {
+        width: 42px;
+        height: 54px;
+    }
+}
+/* =========================================
+   FORGOT PASSWORD PAGE ONLY
+========================================= */
+
+.forgot-password-page {
+    height: 90vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.forgot-password-page .login-left {
+    height: 100%;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    display: block;
+
+    padding-top: 45px;
+    padding-bottom: 100px;
+}
+
+.forgot-password-page .recovery-form {
+    margin: 0 auto;
+    width: min(520px, 90%);
+}
+
+.forgot-password-page .login-right {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Scrollbar only for Forgot Password */
+
+.forgot-password-page .login-left::-webkit-scrollbar {
+    width: 6px;
+}
+
+.forgot-password-page .login-left::-webkit-scrollbar-thumb {
+    background: rgba(57, 234, 247, 0.45);
+    border-radius: 20px;
+}
+
+.forgot-password-page .login-left::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* =========================================
+   FIX FORGOT PASSWORD HIDDEN FIELDS
+   ONLY THIS PAGE
+========================================= */
+
+.forgot-password-page .input-group {
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    transform: none !important;
+
+    animation: none !important;
+
+    position: relative !important;
+}
+
+
+.forgot-password-page .input-group label {
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+
+
+.forgot-password-page .input-group input {
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+
+
+.forgot-password-page #staffRecoverySection {
+    display: block;
+}
+
+
+.forgot-password-page #staffRecoverySection.recovery-hidden {
+    display: none !important;
+}
+
+
+.forgot-password-page #recoveryStaffPhone {
+    display: block !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+/* =========================================
+   FORGOT UDMSS STAFF ID - OTP BOXES
+========================================= */
+
+.staff-id-otp-input {
+    width: 52px !important;
+    height: 58px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    text-align: center !important;
+
+    font-size: 24px !important;
+    font-weight: 700 !important;
+
+    color: #ffffff !important;
+
+    background:
+        rgba(
+            4,
+            19,
+            27,
+            0.55
+        ) !important;
+
+    border:
+        2px solid
+        rgba(
+            57,
+            234,
+            247,
+            0.60
+        ) !important;
+
+    border-radius: 12px !important;
+
+    outline: none !important;
+
+    box-shadow:
+        0 0 8px
+        rgba(
+            57,
+            234,
+            247,
+            0.12
+        );
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* FOCUS */
+
+.staff-id-otp-input:focus {
+    border-color:
+        #39EAF7 !important;
+
+    box-shadow:
+        0 0 14px
+        rgba(
+            57,
+            234,
+            247,
+            0.55
+        ) !important;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* OTP CONTAINER */
+
+.recovery-otp-container {
+    display: flex !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+
+    margin:
+        32px
+        auto !important;
+}
+
+
+/* =========================================
+   WRONG / INCOMPLETE OTP
+========================================= */
+
+.staff-id-otp-input.recovery-otp-error {
+    border-color:
+        #ff5c5c !important;
+
+    box-shadow:
+        0 0 8px
+        rgba(
+            255,
+            92,
+            92,
+            0.60
+        ),
+        0 0 16px
+        rgba(
+            255,
+            92,
+            92,
+            0.28
+        ) !important;
+
+    animation:
+        staffOtpShake
+        0.38s ease !important;
+}
+
+
+/* SHAKE */
+
+@keyframes staffOtpShake {
+
+    0% {
+        transform:
+            translateX(0);
+    }
+
+    20% {
+        transform:
+            translateX(-6px);
+    }
+
+    40% {
+        transform:
+            translateX(6px);
+    }
+
+    60% {
+        transform:
+            translateX(-4px);
+    }
+
+    80% {
+        transform:
+            translateX(4px);
+    }
+
+    100% {
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* SMALL SCREEN */
+
+@media (max-width: 600px) {
+
+    .recovery-otp-container {
+        gap: 7px !important;
+    }
+
+    .staff-id-otp-input {
+        width: 42px !important;
+        height: 52px !important;
+
+        font-size: 21px !important;
+    }
+}
