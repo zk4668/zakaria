@@ -9,6 +9,32 @@ python main.py
 
 أول مرة بينزّل المكتبات وبطلب كلمة سر Postgres وبنشئ القاعدة، وبعدها بفتح http://127.0.0.1:8000
 
+## التطبيق (ويندوز وموبايل)
+الكود بمجلد `client/`. المطلوب: [Node.js](https://nodejs.org) (نسخة LTS). السيرفر لازم يكون شغال.
+
+**ويندوز** (سيرفر بنافذة، والتطبيق بنافذة تانية):
+```bash
+python main.py
+```
+```bash
+cd client
+npm install
+npm run desktop
+```
+
+**موبايل** (أندرويد وآيفون): نزّل تطبيق **Expo Go** على التلفون، وخلي التلفون والكمبيوتر على نفس الواي فاي.
+```bash
+python main.py --lan
+```
+```bash
+cd client
+npm install
+npx expo start
+```
+امسح رمز QR، وبشاشة الدخول اكتب بخانة Server address العنوان اللي طبعه السيرفر.
+
+`--lan` بيفتح السيرفر لكل الشبكة، فاستعمله بس على شبكة بيتك، وغيّر كلمات سر حسابات التجربة.
+
 ## التشغيل بكونتينر (Docker)
 المطلوب: Docker Desktop فقط.
 
@@ -22,6 +48,9 @@ docker compose up -d --build
 ## وين أشتغل؟
 | بدك تعدّل | الملف |
 |---|---|
+| شاشات التطبيق | `client/src/pages.js` `client/src/login.js` |
+| النماذج (حجز، وصفة...) | `client/src/forms.js` |
+| ألوان وشكل التطبيق | `client/src/ui.js` |
 | شكل صفحة الدخول | `web/login.html` `web/login.css` `web/login.js` |
 | لوحات المستخدمين | `web/app.html` `web/app.css` `web/app.js` |
 | الشعار | `web/logo.png` |
