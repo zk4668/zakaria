@@ -11,7 +11,7 @@
 
 ## الشاشات والجداول
 كل ملف بمجلد `screens/` اسمه نفس اسم الجدول:
-users, patients, appointments, allergies, conditions, vitals, visit_notes, nursing_notes,
+dashboard (الرئيسية), users, patients, appointments, allergies, conditions, vitals, visit_notes, nursing_notes,
 lab_requests, lab_results, prescriptions, inventory, inventory_movements, interaction_rules,
 referrals, messages, notifications, audit_log
 

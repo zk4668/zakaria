@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import psycopg
-from PySide6.QtWidgets import (QApplication, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QMainWindow,
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QIcon, QPixmap
+from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QMainWindow,
                                QPushButton, QStackedWidget, QVBoxLayout, QWidget)
 
 import db
@@ -13,6 +16,7 @@ from screens.allergies import AllergiesPage
 from screens.appointments import AppointmentsPage
 from screens.audit_log import AuditLogPage
 from screens.conditions import ConditionsPage
+from screens.dashboard import DashboardPage
 from screens.interaction_rules import InteractionRulesPage
 from screens.inventory import InventoryPage
 from screens.inventory_movements import InventoryMovementsPage
@@ -29,7 +33,9 @@ from screens.visit_notes import VisitNotesPage
 from screens.vitals import VitalsPage
 from widgets import Field, FormDialog, show_error
 
-PAGES = [UsersPage, PatientsPage, AppointmentsPage, AllergiesPage, ConditionsPage, VitalsPage, VisitNotesPage,
+LOGO = str(Path(__file__).resolve().parent / "assets" / "logo.png")
+
+PAGES = [DashboardPage, UsersPage, PatientsPage, AppointmentsPage, AllergiesPage, ConditionsPage, VitalsPage, VisitNotesPage,
          NursingNotesPage, LabRequestsPage, LabResultsPage, PrescriptionsPage, InventoryPage, InventoryMovementsPage,
          InteractionRulesPage, ReferralsPage, MessagesPage, NotificationsPage, AuditLogPage]
 
@@ -43,21 +49,38 @@ QLineEdit, QComboBox, QPlainTextEdit { background: white; border: 1px solid #cfd
 QListWidget { background: white; border: 0; }
 QListWidget::item { padding: 9px 12px; }
 QListWidget::item:selected { background: #1565c0; color: white; }
+QFrame#card { background: white; border: 1px solid #e3e8f0; border-radius: 12px; }
+QPushButton#link { background: transparent; color: #1565c0; text-align: left; padding: 0; }
+QPushButton#link:hover { background: transparent; text-decoration: underline; }
+QWidget#login { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #0d3b66, stop:1 #00a3b4); }
 """
+
+
+def logo(size: int) -> QLabel:
+    label = QLabel()
+    label.setPixmap(QPixmap(LOGO).scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+    label.setAlignment(Qt.AlignCenter)
+    return label
 
 
 class Login(QWidget):
     def __init__(self, done):
         super().__init__()
         self.done = done
-        outer = QHBoxLayout(self)
-        outer.addStretch()
-        box = QVBoxLayout()
-        outer.addLayout(box)
-        outer.addStretch()
-        box.addStretch()
+        self.setObjectName("login")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+        outer = QVBoxLayout(self)
+        card = QFrame()
+        card.setObjectName("card")
+        card.setFixedWidth(380)
+        outer.addWidget(card, alignment=Qt.AlignCenter)
+        box = QVBoxLayout(card)
+        box.setContentsMargins(32, 28, 32, 32)
+        box.setSpacing(12)
+        box.addWidget(logo(140))
         title = QLabel("Hakeem")
         title.setObjectName("heading")
+        title.setAlignment(Qt.AlignCenter)
         box.addWidget(title)
         self.user, self.password = QLineEdit(), QLineEdit()
         self.user.setPlaceholderText("Username")
@@ -67,9 +90,8 @@ class Login(QWidget):
         button = QPushButton("Log in")
         button.clicked.connect(self.submit)
         for w in (self.user, self.password, button):
-            w.setFixedWidth(300)
+            w.setMinimumHeight(38)
             box.addWidget(w)
-        box.addStretch()
 
     def submit(self):
         try:
@@ -98,6 +120,8 @@ class Window(QMainWindow):
         side = QVBoxLayout()
         layout.addLayout(side)
         name = QLabel(f"{user['full_name']}\n{user['role']}")
+        side.addWidget(logo(90))
+        name.setAlignment(Qt.AlignCenter)
         side.addWidget(name)
         self.menu, self.stack = QListWidget(), QStackedWidget()
         self.menu.setFixedWidth(200)
@@ -112,8 +136,14 @@ class Window(QMainWindow):
             self.menu.addItem(page.title)
             self.stack.addWidget(page)
         self.menu.currentRowChanged.connect(self.open_page)
+        self.pages[0].open_table = self.open_table
         self.menu.setCurrentRow(0)
         self.setCentralWidget(root)
+
+    def open_table(self, table):
+        for i, page in enumerate(self.pages):
+            if getattr(page, "table", "") == table:
+                self.menu.setCurrentRow(i)
 
     def open_page(self, index):
         """كل ما تفتح شاشة بتقرأ من جدولها من جديد."""
@@ -152,6 +182,7 @@ def connect_database() -> bool:
 def run() -> None:
     app = QApplication(sys.argv)
     app.setStyleSheet(STYLE)
+    app.setWindowIcon(QIcon(LOGO))
     if not connect_database():
         return
     window = Window()
