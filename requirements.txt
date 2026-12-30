@@ -1,6 +1,2 @@
-fastapi
-uvicorn
-SQLAlchemy>=2.0.44
-psycopg[binary]>=3.2.10
-PyJWT
-python-multipart
+PySide6
+psycopg[binary]
